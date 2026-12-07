@@ -2,9 +2,10 @@ import {createServer} from 'node:http';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync,mkdirSync} from 'node:fs';
 import {dirname,join} from 'node:path';
+import {tmpdir} from 'node:os';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 
-const root=dirname(fileURLToPath(import.meta.url));
+const root=dirname(dirname(fileURLToPath(import.meta.url)));
 const dateFmt=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'});
 export const dayOf=(date)=>dateFmt.format(date);
 const employees=[
@@ -24,7 +25,7 @@ async function body(req){
  let raw='';for await(const chunk of req){raw+=chunk;if(Buffer.byteLength(raw)>4096)throw new HttpError(413,'Permintaan terlalu besar.');}
  try{const data=JSON.parse(raw);if(!data||typeof data!=='object'||Array.isArray(data))throw Error();return data;}catch{throw new HttpError(400,'JSON tidak valid.');}
 }
-export function createApp({dbPath=':memory:',now=()=>new Date()}={}){
+export function createHandler({dbPath=':memory:',now=()=>new Date()}={}){
  if(dbPath!==':memory:')mkdirSync(dirname(dbPath),{recursive:true});
  const db=new DatabaseSync(dbPath);
  db.exec(`PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;
@@ -39,7 +40,7 @@ export function createApp({dbPath=':memory:',now=()=>new Date()}={}){
  const checkIn=db.prepare('INSERT INTO attendance(employee_id,day,site,check_in) VALUES(?,?,?,?) ON CONFLICT(employee_id,day) DO NOTHING');
  const checkOut=db.prepare('UPDATE attendance SET check_out=? WHERE employee_id=? AND day=? AND check_out IS NULL AND check_in<=?');
  const report=db.prepare(`SELECT a.employee_id,e.name,a.site,a.day,a.check_in,a.check_out FROM attendance a JOIN employees e ON e.id=a.employee_id WHERE (?='' OR a.day=?) AND (?='' OR a.site=?) ORDER BY a.day DESC, a.check_in DESC, a.employee_id`);
- const server=createServer(async(req,res)=>{
+ const handler=async(req,res)=>{
   res.setHeader('X-Content-Type-Options','nosniff');
   res.setHeader('X-Frame-Options','DENY');
   res.setHeader('Referrer-Policy','no-referrer');
@@ -80,9 +81,23 @@ export function createApp({dbPath=':memory:',now=()=>new Date()}={}){
    }
    throw new HttpError(404,'Halaman tidak ditemukan.');
   }catch(error){if(!res.headersSent){if(!error.status)console.error('Server error:',error.message);json(error.status||500,{message:error.status?error.message:'Terjadi kesalahan server.'});}else res.end();}
- });
- server.on('close',()=>db.close());
+ };
+ handler.close=()=>db.close();
+ return handler;
+}
+export function createApp(options={}){
+ const handler=createHandler(options);
+ const server=createServer(handler);
+ server.on('close',handler.close);
  return server;
+}
+let vercelHandler;
+export default function(req,res){
+ if(!vercelHandler){
+  const dbPath=process.env.VERCEL==='1'?join(tmpdir(),'sitehadir-attendance.sqlite'):':memory:';
+  vercelHandler=createHandler({dbPath});
+ }
+ return vercelHandler(req,res);
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const port=Number(process.env.PORT||3000);

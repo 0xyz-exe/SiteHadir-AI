@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright, expect
 root=Path(__file__).resolve().parents[1]
 with tempfile.TemporaryDirectory() as d:
     env={**os.environ,"PORT":"39147","DB_PATH":str(Path(d)/"test.sqlite")}
-    p=subprocess.Popen(["node","server.mjs"],cwd=root,env=env)
+    p=subprocess.Popen(["node",os.path.join("src","server.mjs")],cwd=root,env=env)
     try:
         base="http://127.0.0.1:39147"
         for _ in range(30):

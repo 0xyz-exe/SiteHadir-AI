@@ -6,6 +6,8 @@ Aplikasi web sederhana untuk tugas praktik IT Support & Web Developer MagangHub 
 
 ![Screenshot seluruh halaman SiteHadir](public/sitehadir-full.png)
 
+Demo: [SiteHadir di Vercel](https://sitehadir-ai.vercel.app/)
+
 ## Fitur
 
 - 6 karyawan fiktif pada 2 site (Site A dan Site B), masing-masing memiliki ID unik dan nama lengkap.
@@ -39,6 +41,10 @@ npm start
 4. Buka http://localhost:3000 pada browser.
 
 Database `data/attendance.sqlite` dibuat otomatis pada startup pertama; enam karyawan di-seed otomatis. Tidak perlu migration manual atau npm install. Server default hanya mendengarkan di loopback lokal.
+
+### Deploy ke Vercel
+
+Jalankan `npx vercel --prod` dari folder `sitehadir`. Versi Vercel ini memakai SQLite di direktori sementara function; catatan dapat hilang saat instance dihentikan dan tidak dibagikan antar-instance. Gunakan hanya sebagai demo dengan data fiktif, bukan untuk absensi yang perlu disimpan permanen.
 
 Variabel opsional: `PORT` (default 3000), `HOST` (default 127.0.0.1), `DB_PATH` (lokasi database). Jika mengubah host menjadi 0.0.0.0, batasi koneksi pada jaringan pengujian yang dipercaya. Jangan gunakan data nyata.
 
@@ -89,7 +95,10 @@ Script menjalankan alur absensi, filter, reload dan pemeriksaan ukuran mobile de
 
 ```text
 sitehadir/
-├── server.mjs              # HTTP API, SQLite, validasi
+├── src/
+│   └── server.mjs          # HTTP API, SQLite, validasi
+├── vercel.json             # Header keamanan untuk deployment
+├── .vercelignore           # Mengecualikan database lokal dari deployment
 ├── package.json            # Perintah start dan test
 ├── public/
 │   ├── index.html          # Layout antarmuka
