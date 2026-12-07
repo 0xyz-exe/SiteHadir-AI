@@ -6,6 +6,18 @@ Aplikasi web sederhana untuk tugas praktik IT Support & Web Developer MagangHub 
 
 ![Screenshot seluruh halaman SiteHadir](public/sitehadir-full.png)
 
+## Detail repository
+
+| Detail | Nilai |
+|---|---|
+| Nama proyek | SiteHadir |
+| Jenis | Aplikasi web absensi karyawan |
+| Tujuan | Prototipe pencatatan kehadiran karyawan outsourcing fiktif di Site A dan Site B |
+| Runtime | Node.js 24 atau lebih baru |
+| Titik masuk server | `server.mjs` |
+| Perintah utama | `npm start` untuk menjalankan, `npm test` untuk pengujian |
+| Dependensi eksternal | Tidak ada |
+
 ## Fitur
 
 - 6 karyawan fiktif pada 2 site (Site A dan Site B), masing-masing memiliki ID unik dan nama lengkap.
