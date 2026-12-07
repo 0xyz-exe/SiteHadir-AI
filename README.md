@@ -4,7 +4,7 @@ Aplikasi web sederhana untuk tugas praktik IT Support & Web Developer MagangHub 
 
 ## Tampilan
 
-![Screenshot seluruh halaman SiteHadir](public/sitehadir-full.png)
+![Screenshot seluruh halaman SiteHadir](sitehadir/public/sitehadir-full.png)
 
 ## Fitur
 
