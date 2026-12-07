@@ -111,4 +111,4 @@ Ini merupakan prototipe untuk penilaian dengan data fiktif, bukan aplikasi payro
 - Dokumentasi resmi Node.js SQLite: https://nodejs.org/api/sqlite.html
 - ChatGPT untuk membantu penyusunan prompt.
 - Visual Studio Code sebagai IDE pengembangan.
-- GitHub Copilot dengan model GPT-6 Luna sebagai AI Coding Agent untuk membantu implementasi, debugging, dan pengujian aplikasi.
+- GitHub Copilot dengan model GPT-6 Luna sebagai model AI Coding Agent untuk membantu implementasi, debugging, dan pengujian aplikasi.
