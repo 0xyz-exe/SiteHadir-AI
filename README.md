@@ -2,6 +2,10 @@
 
 Aplikasi web sederhana untuk tugas praktik IT Support & Web Developer MagangHub Batch 3B. SiteHadir mencatat kehadiran karyawan fiktif berdasarkan site penempatan.
 
+## Tampilan
+
+![Screenshot seluruh halaman SiteHadir](public/sitehadir-full.png)
+
 ## Fitur
 
 - 6 karyawan fiktif pada 2 site (Site A dan Site B), masing-masing memiliki ID unik dan nama lengkap.
